@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МТ Хэрэглээ — Тест | 1-р курс</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --bg:        #0a0e1a;
+  --bg2:       #0f1528;
+  --surface:   #141929;
+  --surface2:  #1a2035;
+  --border:    rgba(99,179,237,0.15);
+  --border2:   rgba(99,179,237,0.30);
+
+  --cyan:      #38bdf8;
+  --cyan-glow: rgba(56,189,248,0.18);
+  --teal:      #2dd4bf;
+  --amber:     #fbbf24;
+  --green:     #4ade80;
+  --red:       #f87171;
+  --purple:    #a78bfa;
+
+  --text:      #e2e8f0;
+  --text2:     #94a3b8;
+  --text3:     #64748b;
+
+  --radius:    14px;
+  --mono:      'JetBrains Mono', monospace;
+  --sans:      'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   GRID BACKGROUND
+═══════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glow orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb1 { width: 500px; height: 500px; background: rgba(56,189,248,0.07);  top: -150px; left: -150px; }
+.orb2 { width: 400px; height: 400px; background: rgba(167,139,250,0.06); bottom: -100px; right: -100px; }
+.orb3 { width: 300px; height: 300px; background: rgba(45,212,191,0.05);  top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+header {
+  position: relative; z-index: 10;
+  background: rgba(15,21,40,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(16px, 5vw, 48px);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.brand-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 0 20px rgba(56,189,248,0.3);
+  flex-shrink: 0;
+}
+.brand-text h1 {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.brand-text p {
+  font-size: 0.72rem;
+  color: var(--cyan);
+  font-family: var(--mono);
+  letter-spacing: 0.5px;
+  margin-top: 1px;
+}
+.header-meta {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+}
+.meta-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ═══════════════════════════════════════════
+   PROGRESS STRIP
+═══════════════════════════════════════════ */
+.progress-strip {
+  position: relative; z-index: 10;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px clamp(16px,5vw,48px);
+}
+.progress-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.prog-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.prog-count {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  font-weight: 700;
+}
+.prog-dots {
+  display: flex;
+  gap: 5px;
+}
+.prog-dot {
+  width: 28px; height: 5px;
+  border-radius: 99px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  transition: all 0.35s;
+}
+.prog-dot.done    { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px rgba(56,189,248,0.4); }
+.prog-dot.current { background: linear-gradient(90deg, var(--cyan), var(--teal)); border-color: transparent; }
+.prog-dot.correct { background: var(--green); border-color: var(--green); }
+.prog-dot.wrong   { background: var(--red);   border-color: var(--red); }
+.prog-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.prog-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--teal));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+  box-shadow: 0 0 10px rgba(56,189,248,0.5);
+}
+.prog-pct {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+  flex-shrink: 0;
+  width: 38px;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN WRAPPER
+═══════════════════════════════════════════ */
+main {
+  position: relative; z-index: 5;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(20px,4vw,40px) clamp(16px,5vw,48px) 80px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION SWITCHING
+═══════════════════════════════════════════ */
+.section { display: none; }
+.section.active {
+  display: block;
+  animation: fadeSlide 0.4s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   QUESTION CARD
+═══════════════════════════════════════════ */
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.q-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.2);
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+.q-category {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-family: var(--mono);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px,5vw,40px);
+  position: relative;
+  overflow: hidden;
+}
+.q-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--teal), transparent);
+}
+.q-number-big {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.q-text {
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+.q-code {
+  font-family: var(--mono);
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.9em;
+  color: var(--amber);
+}
+
+/* ═══════════════════════════════════════════
+   OPTIONS
+═══════════════════════════════════════════ */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 560px) { .options-grid { grid-template-columns: 1fr; } }
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text2);
+  text-align: left;
+  transition: all 0.18s;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.opt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--cyan-glow), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--border2);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.opt:hover:not(:disabled)::before { opacity: 1; }
+
+.opt.selected {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(56,189,248,0.05);
+}
+.opt.correct {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(74,222,128,0.06);
+}
+.opt.wrong {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(248,113,113,0.06);
+}
+.opt:disabled { cursor: not-allowed; }
+
+.opt-key {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.opt.selected .opt-key, .opt.correct .opt-key, .opt.wrong .opt-key { opacity: 1; }
+.opt-text { flex: 1; line-height: 1.4; }
+.opt-check { flex-shrink: 0; font-size: 1rem; }
+
+/* ═══════════════════════════════════════════
+   FEEDBACK
+═══════════════════════════════════════════ */
+.feedback-box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  animation: feedIn 0.3s cubic-bezier(.4,0,.2,1) both;
+  line-height: 1.5;
+}
+@keyframes feedIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.feedback-box.show { display: flex; }
+.feedback-box.correct { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25); color: #86efac; }
+.feedback-box.wrong   { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: #fca5a5; }
+.fb-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
+  color: #0a0e1a;
+  box-shadow: 0 0 20px rgba(56,189,248,0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 24px rgba(56,189,248,0.4); }
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface); color: var(--text); border-color: var(--border2); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn-danger {
+  background: rgba(248,113,113,0.1);
+  color: var(--red);
+  border: 1px solid rgba(248,113,113,0.25);
+}
+.btn-danger:hover { background: rgba(248,113,113,0.18); }
+
+@media (max-width: 400px) {
+  .nav-row { flex-direction: column-reverse; }
+  .btn { width: 100%; justify-content: center; }
+}
+
+/* ═══════════════════════════════════════════
+   ── SECTION 2: RESULTS ──
+═══════════════════════════════════════════ */
+
+/* Score hero */
+.results-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(28px,6vw,52px) clamp(20px,5vw,48px);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.results-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--teal), var(--purple));
+}
+.rh-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.rh-left { flex: 1; min-width: 200px; }
+.rh-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.rh-title {
+  font-size: clamp(1.5rem,4vw,2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+.rh-subtitle { font-size: 0.9rem; color: var(--text2); }
+
+.score-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.gauge-ring {
+  position: relative;
+  width: clamp(110px,20vw,140px);
+  height: clamp(110px,20vw,140px);
+}
+.gauge-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge-bg   { fill: none; stroke: var(--surface2); stroke-width: 8; }
+.gauge-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.gauge-score {
+  font-family: var(--mono);
+  font-size: clamp(1.6rem,4vw,2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.gauge-total {
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-top: 2px;
+}
+
+/* Grade stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.stat-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: clamp(1.3rem,3vw,1.7rem);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.stat-lbl { font-size: 0.72rem; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Grade badge */
+.grade-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 16px;
+  letter-spacing: 1px;
+}
+.grade-A  { background: rgba(74,222,128,0.1);  border: 1px solid rgba(74,222,128,0.35);  color: #4ade80; }
+.grade-B  { background: rgba(56,189,248,0.1);  border: 1px solid rgba(56,189,248,0.35);  color: #38bdf8; }
+.grade-C  { background: rgba(251,191,36,0.1);  border: 1px solid rgba(251,191,36,0.35);  color: #fbbf24; }
+.grade-D  { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.35); color: #f87171; }
+
+/* ── BREAKDOWN TABLE ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 14px;
+}
+.section-header h3 {
+  font-size: clamp(1rem,2.5vw,1.15rem);
+  font-weight: 700;
+}
+.section-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.breakdown { display: grid; gap: 8px; }
+.bk-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: start;
+  gap: 14px;
+  transition: border-color 0.15s;
+}
+.bk-item:hover { border-color: var(--border2); }
+.bk-item.ok   { border-left: 3px solid var(--green); }
+.bk-item.fail { border-left: 3px solid var(--red); }
+
+.bk-num {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.bk-item.ok   .bk-num { background: rgba(74,222,128,0.1);  color: var(--green); border: 1px solid rgba(74,222,128,0.25);  }
+.bk-item.fail .bk-num { background: rgba(248,113,113,0.1); color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+
+.bk-body {}
+.bk-q { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.bk-answers { display: flex; flex-wrap: wrap; gap: 6px; }
+.bk-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid;
+}
+.bk-pill.user-ok   { background: rgba(74,222,128,0.08);  border-color: rgba(74,222,128,0.25);  color: #4ade80; }
+.bk-pill.user-fail { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.25); color: #f87171; }
+.bk-pill.correct   { background: rgba(74,222,128,0.08);  border-color: rgba(74,222,128,0.25);  color: #4ade80; }
+
+.bk-icon { font-size: 1.2rem; margin-top: 6px; }
+
+/* Action buttons */
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+/* ── CONFETTI ── */
+.cf {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  top: -20px;
+  animation: cfFall linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+@keyframes cfFall { to { transform: translateY(105vh) rotate(900deg); opacity: 0; } }
+
+/* ── TOOLTIP (keyboard hint) ── */
+.kb-hint {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kb-hint kbd {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+}
+
+/* ── TIMER BAR ── */
+.timer-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--red));
+  border-radius: 99px;
+  margin-top: 16px;
+  transition: width 1s linear;
+  box-shadow: 0 0 8px rgba(251,191,36,0.4);
+}
+</style>
+</head>
+<body>
+  <div id="login-screen" style="position:fixed; inset:0; background:#0a0e1a; z-index:9999; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans', sans-serif;">
+    <div style="background:#141929; padding:40px; border-radius:24px; border:1px solid rgba(56,189,248,0.2); width:90%; max-width:400px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:15px;">👤</div>
+        <h2 style="color:#fff; margin-bottom:10px;">МТ Хэрэглээ Тест</h2>
+        <p style="color:#94a3b8; font-size:14px; margin-bottom:25px;">Оюутны мэдээллээ оруулж нэвтэрнэ үү.</p>
+        
+        <input type="text" id="username" placeholder="Бүтэн нэр" style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid #2d3748; background:#0f172a; color:#fff; outline:none; box-sizing:border-box;">
+        
+        <input type="email" id="email" placeholder="Gmail хаяг" style="width:100%; padding:12px; margin-bottom:25px; border-radius:10px; border:1px solid #2d3748; background:#0f172a; color:#fff; outline:none; box-sizing:border-box;">
+        
+        <button onclick="handleManualLogin()" id="loginBtn" style="width:100%; padding:14px; border-radius:10px; border:none; background:linear-gradient(135deg, #38bdf8, #2dd4bf); color:#000; font-weight:700; cursor:pointer; transition:0.3s;">
+            Нэвтрэх
+        </button>
+        
+        <div id="msg" style="margin-top:15px; font-size:13px; color:#38bdf8;"></div>
+    </div>
+</div>
+
+<script>
+// !!! ӨӨРИЙН URL-ЫГ ЭНД ОРЛУУЛААРАЙ !!!
+const SCRIPT_URL = "ТАНЫ_APPS_SCRIPT_URL_ЭНД";
+
+let studentInfo = { username: "", email: "" };
+
+function handleManualLogin() {
+    const user = document.getElementById('username').value.trim();
+    const mail = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('loginBtn');
+
+    if (!user || !mail) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Мэдээллээ бүрэн бөглөнө үү!";
+        return;
+    }
+
+    if (!mail.includes('@')) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Зөв Gmail хаяг оруулна уу!";
+        return;
+    }
+
+    // Төлөв шинэчлэх
+    btn.disabled = true;
+    btn.textContent = "Бүртгэж байна...";
+    msg.style.color = "#38bdf8";
+    msg.textContent = "Түр хүлээнэ үү...";
+
+    studentInfo.username = user;
+    studentInfo.email = mail;
+
+    // Google Sheet рүү өгөгдөл илгээх
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({
+            username: studentInfo.username,
+            email: studentInfo.email,
+            status: "Нэвтэрсэн"
+        })
+    }).then(() => {
+        // Амжилттай бол нэвтрэх хэсгийг нууж, тест эхлүүлэх
+        document.getElementById('login-screen').style.display = 'none';
+        console.log("Амжилттай бүртгэгдлээ.");
+        // Хэрэв таны тест startQuiz() функцтэй бол энд дуудаж болно.
+    }).catch(err => {
+        btn.disabled = false;
+        btn.textContent = "Дахин оролдох";
+        msg.textContent = "Алдаа гарлаа. Холболтоо шалгана уу.";
+    });
+}
+</script>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-icon">💻</div>
+      <div class="brand-text">
+        <h1>Мэдээлэл Технологийн Хэрэглээ</h1>
+        <p>1-р курс · Бие даалтын тест · 7 асуулт</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-dot"></div>
+      <span id="timerDisplay">00:00</span>
+    </div>
+  </div>
+</header>
+
+<!-- ════ PROGRESS STRIP ════ -->
+<div class="progress-strip" id="progressStrip">
+  <div class="progress-inner">
+    <div class="prog-info">
+      <span class="prog-count" id="progCount">Q1 / Q7</span>
+      <div class="prog-dots" id="progDots"></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-fill" id="progBar"></div>
+    </div>
+    <span class="prog-pct" id="progPct">0%</span>
+  </div>
+</div>
+
+<!-- ════ MAIN ════ -->
+<main>
+
+  <!-- ── SECTION 1: QUIZ ── -->
+  <div class="section active" id="section1">
+    <div class="q-meta">
+      <span class="q-tag" id="qTag">
+        <span id="qCategoryIcon">🖥️</span>
+        <span id="qCategoryText">Асуулт</span>
+      </span>
+      <span class="q-category" id="qDifficulty">Дунд</span>
+    </div>
+
+    <div class="q-card" id="qCard">
+      <div class="q-number-big" id="qNumBig">АСУУЛТ 01 / 07</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox">
+        <span class="fb-icon" id="fbIcon"></span>
+        <span id="fbText"></span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="prevBtn" onclick="navigate(-1)" disabled>
+        ← Өмнөх
+      </button>
+      <span class="kb-hint">
+        <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> товч дарж сонгоно
+      </span>
+      <button class="btn btn-primary" id="nextBtn" onclick="navigate(1)">
+        Дараах →
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: RESULTS ── -->
+  <div class="section" id="section2">
+
+    <div class="results-hero">
+      <div class="rh-top">
+        <div class="rh-left">
+          <div class="rh-eyebrow">// ТЕСТ ДУУСГАСАН</div>
+          <div class="rh-title" id="rhTitle">Үр дүн</div>
+          <div class="rh-subtitle" id="rhSub">МТ Хэрэглээ • 1-р курс</div>
+          <div class="grade-pill" id="gradePill"></div>
+        </div>
+        <div class="score-gauge">
+          <div class="gauge-ring">
+            <svg class="gauge-svg" viewBox="0 0 140 140">
+              <circle class="gauge-bg" cx="70" cy="70" r="58"/>
+              <circle class="gauge-fill" id="gaugeFill" cx="70" cy="70" r="58"
+                stroke-dasharray="364.4"
+                stroke-dashoffset="364.4"/>
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-score" id="gaugeScore">0</span>
+              <span class="gauge-total">/ 7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+    </div>
+
+    <!-- Breakdown -->
+    <div class="section-header">
+      <h3>Дэлгэрэнгүй тайлан</h3>
+      <div class="section-divider"></div>
+      <span class="section-count" id="bkCount">7 асуулт</span>
+    </div>
+
+    <div class="breakdown" id="breakdownList"></div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="restartQuiz()">↺ Дахин өгөх</button>
+      <button class="btn btn-ghost" onclick="printResult()">⎙ Хэвлэх</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ════════════════════════════════════
+   QUESTIONS DATA
+════════════════════════════════════ */
+const QUESTIONS = [
+  {
+    cat: "Үйлдлийн систем",
+    icon: "🖥️",
+    diff: "Хялбар",
+    q: "Үйлдлийн систем (Operating System) гэж юу вэ?",
+    opts: [
+      "Интернэт хөтөч програм",
+      "Техник хангамж болон хэрэглэгчийн хоорондох зуучийн програм хангамж",
+      "Зөвхөн вирусаас хамгаалах програм",
+      "Текст боловсруулах програм"
+    ],
+    answer: 1,
+    explain: "Үйлдлийн систем нь техник хангамж (hardware) болон хэрэглэгчийн хоорондох зуучийн програм хангамж бөгөөд Windows, macOS, Linux зэрэг нь жишээ юм."
+  },
+  {
+    cat: "Техник хангамж",
+    icon: "⚙️",
+    diff: "Хялбар",
+    q: "CPU гэдэг нь юуны товчлол вэ?",
+    opts: [
+      "Central Processing Unit",
+      "Computer Power Unit",
+      "Central Program Utility",
+      "Core Processing Update"
+    ],
+    answer: 0,
+    explain: "CPU буюу Central Processing Unit нь компьютерийн 'тархи' бөгөөд бүх тооцоолол, командын боловсруулалтыг гүйцэтгэдэг."
+  },
+  {
+    cat: "Сүлжээ",
+    icon: "🌐",
+    diff: "Дунд",
+    q: "IP хаяг гэж юу вэ?",
+    opts: [
+      "Интернэт провайдерийн нэр",
+      "Компьютерийн серийн дугаар",
+      "Сүлжээн дэх төхөөрөмж бүрийг тодорхойлох цифрэн хаяг",
+      "Интернэт хурдны хэмжүүр"
+    ],
+    answer: 2,
+    explain: "IP (Internet Protocol) хаяг нь сүлжээн дэх төхөөрөмж бүрийг тодорхойлох цифрэн хаяг бөгөөд 192.168.1.1 гэх мэт хэлбэртэй байна."
+  },
+  {
+    cat: "Програмчлал",
+    icon: "💻",
+    diff: "Дунд",
+    q: "HTML гэж юуны товчлол бөгөөд үндсэн хэрэглэгддэг чиглэл нь аль нь вэ?",
+    opts: [
+      "Hyper Transfer Markup Language — сүлжээний протокол",
+      "HyperText Markup Language — вэб хуудас үүсгэхэд хэрэглэгддэг",
+      "High Text Machine Language — програмчлалын хэл",
+      "Hyper Tool Markup Link — файл холболтын систем"
+    ],
+    answer: 1,
+    explain: "HTML (HyperText Markup Language) нь вэб хуудасны бүтцийг тодорхойлдог тэмдэглэлийн хэл бөгөөд вэб хөгжүүлэлтийн үндэс суурь юм."
+  },
+  {
+    cat: "Өгөгдлийн сан",
+    icon: "🗄️",
+    diff: "Дунд",
+    q: "Өгөгдлийн сан (Database) дахь SQL гэдэг нь юу вэ?",
+    opts: [
+      "Structured Query Language — бүтэцтэй асуулгын хэл",
+      "System Quality Level — системийн чанарын түвшин",
+      "Software Query Link — програм холболтын хэрэгсэл",
+      "Sequential Queue Logic — дарааллын логик"
+    ],
+    answer: 0,
+    explain: "SQL (Structured Query Language) нь харилцааны өгөгдлийн сантай ажиллахад хэрэглэгддэг стандарт хэл бөгөөд өгөгдөл хайх, нэмэх, засах, устгах командуудтай."
+  },
+  {
+    cat: "Аюулгүй байдал",
+    icon: "🔐",
+    diff: "Хэцүү",
+    q: "Фишинг (Phishing) халдлага гэж юу вэ?",
+    opts: [
+      "Компьютерийн санах ойг дүүргэх халдлага",
+      "Хэрэглэгчийг хуурамч вэбсайт, имэйлээр хувийн мэдээллийг задруулахад уруу татах арга",
+      "Интернэт холболтыг тасалдуулах халдлага",
+      "Файлыг шифрлэж, золиос нэхэх програм"
+    ],
+    answer: 1,
+    explain: "Фишинг халдлагад хакерууд хуурамч вэбсайт, имэйл ашиглаж хэрэглэгчийн нэвтрэх нэр, нууц үг, банкны мэдээллийг хулгайлдаг."
+  },
+  {
+    cat: "Техник хангамж",
+    icon: "💾",
+    diff: "Хялбар",
+    q: "RAM ба ROM-ын ялгаа нь юу вэ?",
+    opts: [
+      "RAM — удаан, ROM — хурдан санах ой",
+      "RAM — зөвхөн унших, ROM — бичих боломжтой",
+      "RAM — идэвхтэй ажиллагааны үеийн түр санах ой, ROM — байнгын хадгалагдах санах ой",
+      "RAM болон ROM хоёрын хооронд ялгаа байхгүй"
+    ],
+    answer: 2,
+    explain: "RAM (Random Access Memory) нь компьютер асаалттай байх үеийн идэвхтэй ажиллагааны санах ой бөгөөд унтраахад устдаг. ROM (Read Only Memory) нь байнга хадгалагдах, зөвхөн унших боломжтой санах ой."
+  }
+];
+
+/* ════════════════════════════════════
+   STATE
+════════════════════════════════════ */
+let cur = 0;
+let userAns  = new Array(QUESTIONS.length).fill(null);
+let answered = new Array(QUESTIONS.length).fill(false);
+let timerSec = 0, timerInterval = null;
+
+const KEYS = ['a','b','c','d'];
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+buildDots();
+renderQ(0);
+updateProg(0);
+startTimer();
+
+/* ════════════════════════════════════
+   TIMER
+════════════════════════════════════ */
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s = String(timerSec%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m+':'+s;
+  }, 1000);
+}
+function stopTimer() { clearInterval(timerInterval); }
+
+/* ════════════════════════════════════
+   DOTS
+════════════════════════════════════ */
+function buildDots() {
+  const c = document.getElementById('progDots');
+  c.innerHTML = QUESTIONS.map((_,i)=>
+    `<div class="prog-dot" id="dot${i}"></div>`
+  ).join('');
+}
+function updateDots() {
+  QUESTIONS.forEach((_,i) => {
+    const d = document.getElementById('dot'+i);
+    d.className = 'prog-dot';
+    if (i === cur) d.classList.add('current');
+    else if (answered[i]) {
+      d.classList.add(userAns[i] === QUESTIONS[i].answer ? 'correct' : 'wrong');
+    }
+  });
+}
+
+/* ════════════════════════════════════
+   PROGRESS
+════════════════════════════════════ */
+function updateProg(idx) {
+  const done = answered.filter(Boolean).length;
+  const pct  = Math.round(done/QUESTIONS.length*100);
+  document.getElementById('progCount').textContent = `Q${idx+1} / Q${QUESTIONS.length}`;
+  document.getElementById('progBar').style.width = pct+'%';
+  document.getElementById('progPct').textContent = pct+'%';
+  updateDots();
+}
+
+/* ════════════════════════════════════
+   RENDER QUESTION
+════════════════════════════════════ */
+function renderQ(idx) {
+  const q    = QUESTIONS[idx];
+  const sel  = userAns[idx];
+  const done = answered[idx];
+
+  document.getElementById('qTag').innerHTML =
+    `<span>${q.icon}</span><span>${q.cat}</span>`;
+  document.getElementById('qDifficulty').textContent = q.diff;
+  document.getElementById('qNumBig').textContent =
+    `АСУУЛТ ${String(idx+1).padStart(2,'0')} / ${String(QUESTIONS.length).padStart(2,'0')}`;
+  document.getElementById('qText').textContent = q.q;
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = q.opts.map((opt,i) => {
+    let cls = 'opt';
+    let check = '';
+    if (done) {
+      if (i === q.answer) { cls += ' correct'; check = '<span class="opt-check">✓</span>'; }
+      else if (i === sel && i !== q.answer) { cls += ' wrong'; check = '<span class="opt-check">✗</span>'; }
+    } else if (i === sel) { cls += ' selected'; }
+    return `<button class="${cls}" onclick="selectAns(${idx},${i})" ${done?'disabled':''}>
+      <span class="opt-key">${KEYS[i].toUpperCase()}</span>
+      <span class="opt-text">${opt}</span>
+      ${check}
+    </button>`;
+  }).join('');
+
+  // Feedback
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback-box';
+  if (done) {
+    const ok = sel === q.answer;
+    fb.className = 'feedback-box show ' + (ok ? 'correct' : 'wrong');
+    document.getElementById('fbIcon').textContent = ok ? '✓' : '✗';
+    document.getElementById('fbText').innerHTML = ok
+      ? `<strong>Зөв!</strong> ${q.explain}`
+      : `<strong>Буруу.</strong> Зөв хариулт: <strong>${q.opts[q.answer]}</strong>. ${q.explain}`;
+  }
+
+  // Nav buttons
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  prevBtn.disabled = idx === 0;
+
+  const isLast = idx === QUESTIONS.length - 1;
+  if (isLast) {
+    const allDone = answered.every(Boolean);
+    nextBtn.textContent = '✓ Дуусгах';
+    nextBtn.disabled = !allDone;
+    nextBtn.onclick = showResults;
+  } else {
+    nextBtn.textContent = 'Дараах →';
+    nextBtn.disabled = false;
+    nextBtn.onclick = () => navigate(1);
+  }
+
+  updateProg(idx);
+}
+
+/* ════════════════════════════════════
+   SELECT
+════════════════════════════════════ */
+function selectAns(qIdx, optIdx) {
+  if (answered[qIdx]) return;
+  userAns[qIdx]  = optIdx;
+  answered[qIdx] = true;
+  renderQ(qIdx);
+  if (qIdx === QUESTIONS.length-1 && answered.every(Boolean)) {
+    document.getElementById('nextBtn').disabled = false;
+  }
+}
+
+/* ════════════════════════════════════
+   KEYBOARD
+════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (document.getElementById('section2').classList.contains('active')) return;
+  const k = e.key.toLowerCase();
+  const i = KEYS.indexOf(k);
+  if (i !== -1 && !answered[cur]) { selectAns(cur, i); return; }
+  if (k === 'arrowleft'  || k === 'p') navigate(-1);
+  if (k === 'arrowright' || k === 'n') navigate(1);
+});
+
+/* ════════════════════════════════════
+   NAVIGATE
+════════════════════════════════════ */
+function navigate(dir) {
+  cur = Math.max(0, Math.min(QUESTIONS.length-1, cur+dir));
+  renderQ(cur);
+}
+
+/* ════════════════════════════════════
+   RESULTS
+════════════════════════════════════ */
+function showResults() {
+  stopTimer();
+  document.getElementById('section1').classList.remove('active');
+  document.getElementById('section2').classList.add('active');
+  document.getElementById('progressStrip').style.display = 'none';
+
+  const score   = userAns.filter((a,i) => a === QUESTIONS[i].answer).length;
+  const total   = QUESTIONS.length;
+  const pct     = score/total;
+  const mins    = Math.floor(timerSec/60);
+  const secs    = timerSec%60;
+  const timeStr = `${mins}:${String(secs).padStart(2,'0')}`;
+
+  // Gauge animation
+  const circumference = 2 * Math.PI * 58;
+  const offset = circumference - (pct * circumference);
+  const fill = document.getElementById('gaugeFill');
+  let gcolor;
+  if (pct >= 0.86)      gcolor = '#4ade80';
+  else if (pct >= 0.71) gcolor = '#38bdf8';
+  else if (pct >= 0.57) gcolor = '#fbbf24';
+  else                  gcolor = '#f87171';
+  fill.style.stroke = gcolor;
+  fill.style.filter = `drop-shadow(0 0 8px ${gcolor}66)`;
+  setTimeout(() => { fill.style.strokeDashoffset = offset; }, 100);
+  document.getElementById('gaugeScore').textContent = score;
+  document.getElementById('gaugeScore').style.color  = gcolor;
+
+  // Title & grade
+  let gradeText, gradeClass, title, sub;
+  if (pct === 1)       { gradeText='A+  ОНЦЛОХ'; gradeClass='grade-A'; title='Маш сайн!'; sub='Бүх асуултад зөв хариуллаа — гайхалтай амжилт!'; }
+  else if (pct >= 0.86){ gradeText='A  САЙН';    gradeClass='grade-A'; title='Сайн дүн!'; sub='Материалыг сайн эзэмшсэн байна.'; }
+  else if (pct >= 0.71){ gradeText='B  ДУНД ЗЭРЭГ'; gradeClass='grade-B'; title='Дунд зэрэг'; sub='Зарим сэдвийг давтан үзэх хэрэгтэй.'; }
+  else if (pct >= 0.57){ gradeText='C  ХАНГАЛТТАЙ'; gradeClass='grade-C'; title='Хангалттай'; sub='Хичээлийн материалаа илүү сайн судлаарай.'; }
+  else                 { gradeText='D  ХАНГАЛТГҮЙ'; gradeClass='grade-D'; title='Хангалтгүй'; sub='Бэлтгэлгүй байна. Дахин судлаад оролдоорай.'; }
+
+  document.getElementById('rhTitle').textContent = title;
+  document.getElementById('rhSub').textContent   = sub;
+  const gp = document.getElementById('gradePill');
+  gp.textContent  = gradeText;
+  gp.className    = 'grade-pill ' + gradeClass;
+
+  // Stats
+  const correct  = score;
+  const wrong    = total - score;
+  const scoreVal = Math.round(pct*100);
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--green)">${correct}</div>
+      <div class="stat-lbl">Зөв хариулт</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--red)">${wrong}</div>
+      <div class="stat-lbl">Буруу хариулт</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--cyan)">${scoreVal}%</div>
+      <div class="stat-lbl">Оноо</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--amber)">${timeStr}</div>
+      <div class="stat-lbl">Хугацаа</div>
+    </div>
+  `;
+
+  // Breakdown
+  document.getElementById('breakdownList').innerHTML = QUESTIONS.map((q,i) => {
+    const ua = userAns[i];
+    const ok = ua === q.answer;
+    return `
+      <div class="bk-item ${ok?'ok':'fail'}">
+        <div class="bk-num">Q${i+1}</div>
+        <div class="bk-body">
+          <div class="bk-q">${q.icon} ${q.q}</div>
+          <div class="bk-answers">
+            <span class="bk-pill ${ok?'user-ok':'user-fail'}">
+              Таны: ${ua !== null ? q.opts[ua] : '—'}
+            </span>
+            ${!ok ? `<span class="bk-pill correct">✓ ${q.opts[q.answer]}</span>` : ''}
+          </div>
+        </div>
+        <div class="bk-icon">${ok ? '✅' : '❌'}</div>
+      </div>
+    `;
+  }).join('');
+
+  if (pct >= 0.71) confetti();
+}
+
+/* ════════════════════════════════════
+   RESTART
+════════════════════════════════════ */
+function restartQuiz() {
+  cur = 0;
+  userAns  = new Array(QUESTIONS.length).fill(null);
+  answered = new Array(QUESTIONS.length).fill(false);
+  timerSec = 0;
+  document.getElementById('timerDisplay').textContent = '00:00';
+
+  document.getElementById('section2').classList.remove('active');
+  document.getElementById('section1').classList.add('active');
+  document.getElementById('progressStrip').style.display = '';
+
+  buildDots();
+  renderQ(0);
+  updateProg(0);
+  startTimer();
+}
+
+/* ════════════════════════════════════
+   PRINT
+════════════════════════════════════ */
+function printResult() { window.print(); }
+
+/* ════════════════════════════════════
+   CONFETTI
+════════════════════════════════════ */
+function confetti() {
+  const cols = ['#38bdf8','#2dd4bf','#4ade80','#fbbf24','#a78bfa','#f472b6'];
+  for (let i = 0; i < 70; i++) {
+    const el = document.createElement('div');
+    el.className = 'cf';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      animation-duration:${1.8+Math.random()*2.5}s;
+      animation-delay:${Math.random()*1.2}s;
+      width:${7+Math.random()*9}px;
+      height:${7+Math.random()*9}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      opacity:${0.7+Math.random()*0.3};
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
